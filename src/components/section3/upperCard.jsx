@@ -1,9 +1,13 @@
 import React from 'react'
-import { CheckCircle } from 'lucide-react'
 
 const features = ['Personalised workout plans', 'Live trainer sessions', 'Progress tracking dashboard']
 
 const UpperCard = () => {
+  const scrollToPricing = () => {
+    const pricing = document.getElementById('pricing')
+    pricing?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
     <div className='flex flex-col md:flex-row justify-between items-center gap-16'>
       <div className='reveal-left flex-1'>
@@ -16,7 +20,10 @@ const UpperCard = () => {
             <div key={i} className='feature-check'>{f}</div>
           ))}
         </div>
-        <button className='btn-glow mt-10 px-7 py-3 bg-blue-500 text-white text-sm font-semibold rounded-full'>
+        <button
+          onClick={scrollToPricing}
+          className='btn-glow mt-10 px-7 py-3 bg-blue-500 text-white text-sm font-semibold rounded-full'
+        >
           Explore Features →
         </button>
       </div>

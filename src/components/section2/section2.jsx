@@ -14,7 +14,7 @@ const Section2 = () => {
   }, [])
 
   return (
-    <div ref={ref} className='w-full py-24' style={{background: 'var(--surface)'}}>
+    <div id='experience' ref={ref} className='w-full py-24' style={{background: 'var(--surface)'}}>
       <div className='max-w-7xl mx-auto px-8'>
         <div className='reveal text-center mb-4'>
           <span className='section-label'><span className='w-1.5 h-1.5 bg-blue-400 rounded-full'/>Experience</span>

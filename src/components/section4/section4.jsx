@@ -4,6 +4,7 @@ import Trainers from './carddata'
 
 const Section4 = () => {
   const ref = useRef(null)
+  const trainersRef = useRef(null)
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') })
@@ -11,6 +12,10 @@ const Section4 = () => {
     ref.current?.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el))
     return () => observer.disconnect()
   }, [])
+
+  const scrollTrainers = () => {
+    trainersRef.current?.scrollBy({ left: 360, behavior: 'smooth' })
+  }
 
   return (
     <section id="community">
@@ -24,11 +29,15 @@ const Section4 = () => {
               MEET OUR<br />
               <span className='shimmer-text'>EXPERT TRAINERS</span>
             </h2>
-            <span className='reveal text-gray-500 text-sm cursor-pointer hover:text-blue-400 transition-colors delay-2'>
+            <button
+              onClick={scrollTrainers}
+              className='reveal bg-transparent text-gray-500 text-sm cursor-pointer hover:text-blue-400 transition-colors delay-2'
+            >
               View All Trainers →
-            </span>
+            </button>
           </div>
           <div
+            ref={trainersRef}
             className='reveal delay-3 flex flex-row gap-6 overflow-x-auto no-scrollbar pb-4 pt-5'
             onWheel={(e) => {
               e.preventDefault();

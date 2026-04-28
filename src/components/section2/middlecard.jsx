@@ -1,13 +1,17 @@
 import React from 'react'
 import { HeartPulse, Flame } from 'lucide-react'
 
-const StatCard = ({ icon: Icon, label, value, color, animated }) => (
+const StatCard = ({ icon: MetricIcon, label, value, color, animated }) => (
   <div
     className='w-45 p-5 rounded-2xl flex flex-col gap-2'
     style={{background:'var(--surface2)', border:'1px solid var(--border)'}}
   >
     <div className='w-10 h-10 rounded-xl flex items-center justify-center' style={{background: `${color}18`}}>
-      <Icon size={18} style={{color}} className={animated ? 'animate-bpm' : ''}/>
+      {React.createElement(MetricIcon, {
+        size: 18,
+        style: { color },
+        className: animated ? 'animate-bpm' : '',
+      })}
     </div>
     <span className='text-gray-500 text-xs uppercase tracking-wider font-medium'>{label}</span>
     <span className='text-white text-2xl font-bold'>{value}</span>

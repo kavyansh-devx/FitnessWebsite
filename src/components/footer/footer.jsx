@@ -3,16 +3,29 @@ import { FaYoutube, FaPinterest, FaFacebookF, FaInstagram } from "react-icons/fa
 
 const Footer = () => {
   const socials = [
-    { icon: FaYoutube,   href: '#' },
-    { icon: FaPinterest, href: '#' },
-    { icon: FaFacebookF, href: '#' },
-    { icon: FaInstagram, href: '#' },
+    { icon: FaYoutube,   href: 'https://www.youtube.com/' },
+    { icon: FaPinterest, href: 'https://www.pinterest.com/' },
+    { icon: FaFacebookF, href: 'https://www.facebook.com/' },
+    { icon: FaInstagram, href: 'https://www.instagram.com/' },
   ]
 
   const links = {
-    ABOUT:   ['Company', 'Quality Guarantee', 'Store Locations', 'Sustainability'],
-    SUPPORT: ['Contact Us', 'Promotions & Sale', 'Track Order', 'Privacy Policy', 'Terms & Conditions'],
-    LINKS:   ['Sneakers', 'Leather Shoes', 'Sports Shoes', 'Running Shoes', 'Brogue Shoes'],
+    ABOUT:   ['Our Story', 'Trainers', 'Programs', 'Community'],
+    SUPPORT: ['Contact Us', 'Membership', 'Nutrition Guide', 'Privacy Policy', 'Terms & Conditions'],
+    LINKS:   ['Strength Training', 'HIIT Classes', 'Yoga Mobility', 'Cardio Plans', 'Recovery Coaching'],
+  }
+
+  const linkTargets = {
+    'Our Story': '#home',
+    Trainers: '#community',
+    Programs: '#program',
+    Community: '#community',
+    Membership: '#pricing',
+    'Strength Training': '#program',
+    'HIIT Classes': '#program',
+    'Yoga Mobility': '#program',
+    'Cardio Plans': '#program',
+    'Recovery Coaching': '#program',
   }
 
   return (
@@ -45,11 +58,11 @@ const Footer = () => {
               Elevate your fitness journey with expert guidance and personalised programs. Achieve your goals, one rep at a time.
             </p>
             <div className='flex gap-3'>
-              {socials.map(({ icon: Icon, href }, i) => (
-                <a key={i} href={href}
+              {socials.map(({ icon: SocialIcon, href }, i) => (
+                <a key={i} href={href} target='_blank' rel='noreferrer'
                   className='w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:text-white hover:bg-blue-500 transition-all duration-300'
                   style={{border:'1px solid var(--border)'}}>
-                  <Icon size={14}/>
+                  {React.createElement(SocialIcon, { size: 14 })}
                 </a>
               ))}
             </div>
@@ -62,7 +75,7 @@ const Footer = () => {
               <ul className='space-y-3'>
                 {items.map(item => (
                   <li key={item}>
-                    <a href='#' className='text-gray-500 text-sm hover:text-white transition-colors duration-200'>{item}</a>
+                    <a href={linkTargets[item] || 'mailto:hello@trainingclub.fit'} className='text-gray-500 text-sm hover:text-white transition-colors duration-200'>{item}</a>
                   </li>
                 ))}
               </ul>
@@ -78,7 +91,7 @@ const Footer = () => {
           <p className='text-gray-600 text-xs'>© 2025 Training Club. All rights reserved.</p>
           <div className='flex gap-6'>
             {['Privacy Policy','Terms of Service','Cookie Policy'].map(l => (
-              <a key={l} href='#' className='text-gray-600 text-xs hover:text-gray-400 transition-colors'>{l}</a>
+              <a key={l} href='mailto:hello@trainingclub.fit' className='text-gray-600 text-xs hover:text-gray-400 transition-colors'>{l}</a>
             ))}
           </div>
         </div>

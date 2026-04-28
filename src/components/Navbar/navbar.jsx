@@ -30,17 +30,6 @@ const Navbar = () => {
     requestAnimationFrame(step)
   }
 
-  const handleScroll = (id) => {
-    const el = document.getElementById(id)
-    if (el) {
-      window.scrollTo({
-        top: el.offsetTop,
-        behavior: "smooth"
-      })
-      setMenuOpen(false)
-    }
-  }
-
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeLink, setActiveLink] = useState('Home')
@@ -84,6 +73,10 @@ const Navbar = () => {
     }
   }
 
+  const scrollToExperience = () => {
+    document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   const stats = [
     { value: '120+', label: 'Active Students' },
     { value: '250+', label: 'Online Classes' },
@@ -105,6 +98,9 @@ const Navbar = () => {
           <div
             className='flex items-center gap-2 cursor-pointer'
             onClick={() => handleNavClick('Home')}
+            role='button'
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && handleNavClick('Home')}
           >
             <span className='font-display text-2xl text-white tracking-widest'>TRAINING CLUB</span>
           </div>
@@ -112,10 +108,10 @@ const Navbar = () => {
           {/* Nav links */}
           <nav className='hidden md:flex gap-10 items-center'>
             {navLinks.map(link => (
-              <span
+              <button
                 key={link}
                 onClick={() => handleNavClick(link)}
-                className={`nav-link text-sm font-medium cursor-pointer transition-colors duration-300 ${activeLink === link ? 'text-white' : 'text-gray-400 hover:text-white'
+                className={`nav-link bg-transparent text-sm font-medium cursor-pointer transition-colors duration-300 ${activeLink === link ? 'text-white' : 'text-gray-400 hover:text-white'
                   }`}
               >
                 {link}
@@ -123,22 +119,33 @@ const Navbar = () => {
                 {activeLink === link && (
                   <span className='block h-px bg-blue-400 mt-0.5 rounded-full' />
                 )}
-              </span>
+              </button>
             ))}
           </nav>
 
           {/* Buttons */}
           <div className='hidden md:flex gap-3 items-center'>
-            <button className='px-5 py-2 border border-white/20 text-white text-sm font-medium rounded-full hover:border-white/50 transition-all duration-300'>
+            <button
+              onClick={() => handleNavClick('Pricing')}
+              className='px-5 py-2 border border-white/20 text-white text-sm font-medium rounded-full hover:border-white/50 transition-all duration-300'
+            >
               Login
             </button>
-            <button className='btn-glow px-5 py-2 bg-blue-500 text-white text-sm font-semibold rounded-full'>
+            <button
+              onClick={() => handleNavClick('Pricing')}
+              className='btn-glow px-5 py-2 bg-blue-500 text-white text-sm font-semibold rounded-full'
+            >
               Get Started →
             </button>
           </div>
 
           {/* Mobile menu toggle */}
-          <button className='md:hidden text-white' onClick={() => setMenuOpen(!menuOpen)}>
+          <button
+            className='md:hidden text-white'
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+          >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
@@ -147,18 +154,18 @@ const Navbar = () => {
         {menuOpen && (
           <div className='md:hidden glass mt-2 mx-4 rounded-2xl p-6 flex flex-col gap-4'>
             {navLinks.map(link => (
-              <span
+              <button
                 key={link}
                 onClick={() => handleNavClick(link)}
-                className={`text-base font-medium cursor-pointer transition-colors ${activeLink === link ? 'text-white' : 'text-gray-300 hover:text-white'
+                className={`bg-transparent text-left text-base font-medium cursor-pointer transition-colors ${activeLink === link ? 'text-white' : 'text-gray-300 hover:text-white'
                   }`}
               >
                 {link}
-              </span>
+              </button>
             ))}
             <div className='flex gap-3 pt-2'>
-              <button className='flex-1 py-2 border border-white/20 text-white text-sm rounded-full'>Login</button>
-              <button className='flex-1 py-2 bg-blue-500 text-white text-sm font-semibold rounded-full'>Get Started</button>
+              <button onClick={() => handleNavClick('Pricing')} className='flex-1 py-2 border border-white/20 text-white text-sm rounded-full'>Login</button>
+              <button onClick={() => handleNavClick('Pricing')} className='flex-1 py-2 bg-blue-500 text-white text-sm font-semibold rounded-full'>Get Started</button>
             </div>
           </div>
         )}
@@ -173,17 +180,17 @@ const Navbar = () => {
 
         <div className='relative z-20 max-w-7xl mx-auto px-8 w-full'>
           <div className='mb-8'>
-            <h1 className='font-display text-[clamp(52px,9vw,120px)] text-white leading-[0.9] mb-6 absolute -top-70'
+            <h1 className='font-display text-[clamp(52px,9vw,120px)] text-white leading-[0.9] mb-6 max-w-3xl'
               style={{ animation: 'fadeUp 0.7s 0.1s ease both', opacity: 0, animationFillMode: 'forwards' }}>
               ELEVATE<br />
               <span className='shimmer-text'>YOUR</span><br />
               FITNESS
             </h1>
-            <p className='text-gray-400 text-lg max-w-md leading-relaxed relative top-10'
+            <p className='text-gray-400 text-lg max-w-md leading-relaxed'
               style={{ animation: 'fadeUp 0.7s 0.25s ease both', opacity: 0, animationFillMode: 'forwards' }}>
               Expert guidance, personalized programs, and a community that pushes you to be your best every single day.
             </p>
-            <div className='flex gap-4 mt-8 relative top-10'
+            <div className='flex flex-wrap gap-4 mt-8'
               style={{ animation: 'fadeUp 0.7s 0.4s ease both', opacity: 0, animationFillMode: 'forwards' }}>
               <button
                 onClick={() => handleNavClick('Program')}
@@ -191,13 +198,16 @@ const Navbar = () => {
               >
                 Start Your Journey →
               </button>
-              <button className='px-7 py-3.5 border border-white/20 text-white font-medium rounded-full text-sm hover:bg-white/5 transition-all'>
+              <button
+                onClick={scrollToExperience}
+                className='px-7 py-3.5 border border-white/20 text-white font-medium rounded-full text-sm hover:bg-white/5 transition-all'
+              >
                 Watch Demo
               </button>
             </div>
           </div>
 
-          <div className='flex flex-wrap gap-8 pt-8 border-t border-white/10 relative top-10'
+          <div className='flex flex-wrap gap-8 pt-8 border-t border-white/10'
             style={{ animation: 'fadeUp 0.7s 0.55s ease both', opacity: 0, animationFillMode: 'forwards' }}>
             {stats.map((s, i) => (
               <div key={i}>

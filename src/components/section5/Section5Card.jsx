@@ -2,6 +2,10 @@ import React from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
 const Section5Card = ({ plan, popular }) => {
+  const startPlan = () => {
+    window.location.href = `mailto:hello@trainingclub.fit?subject=${encodeURIComponent(`Start ${plan.plan}`)}`
+  }
+
   return (
     <div
       className={`card-lift flex-1 max-w-xs p-8 rounded-3xl flex flex-col justify-between transition-all duration-300 ${
@@ -25,6 +29,7 @@ const Section5Card = ({ plan, popular }) => {
 
       <div className='flex items-center gap-3 mt-8'>
         <button
+          onClick={startPlan}
           className={`btn-glow flex-1 py-3 rounded-full text-sm font-semibold transition-all ${
             popular
               ? 'bg-blue-500 text-white'
@@ -34,6 +39,8 @@ const Section5Card = ({ plan, popular }) => {
           Join Now
         </button>
         <button
+          onClick={startPlan}
+          aria-label={`Start ${plan.plan}`}
           className={`w-11 h-11 rounded-full flex items-center justify-center transition-all ${
             popular
               ? 'bg-blue-500/20 text-blue-400 hover:bg-blue-500 hover:text-white'

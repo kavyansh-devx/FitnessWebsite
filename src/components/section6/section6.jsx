@@ -30,7 +30,7 @@ const Section6 = () => {
       {/* Glow blob */}
       <div className='absolute right-1/4 top-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none'/>
 
-      <div ref={ref} className='relative z-10 max-w-7xl mx-auto px-8 flex flex-col md:flex-row items-center gap-16'>
+      <div className='relative z-10 max-w-7xl mx-auto px-8 flex flex-col md:flex-row items-center gap-16'>
         {/* Text */}
         <div className='flex-1'>
           <div className='reveal mb-4'>
@@ -43,21 +43,31 @@ const Section6 = () => {
             Take your training anywhere. Track workouts, connect with trainers, and stream live classes — all from your pocket. Available on iOS and Android.
           </p>
           <div className='reveal flex flex-wrap gap-4 delay-3'>
-            <button className='btn-glow flex items-center gap-3 px-6 py-3.5 bg-white text-black rounded-2xl font-semibold text-sm hover:bg-gray-100 transition-all'>
+            <a
+              href='https://www.apple.com/app-store/'
+              target='_blank'
+              rel='noreferrer'
+              className='btn-glow flex items-center gap-3 px-6 py-3.5 bg-white text-black rounded-2xl font-semibold text-sm hover:bg-gray-100 transition-all'
+            >
               <Apple size={20}/>
               <div className='text-left'>
                 <div className='text-xs text-gray-500 leading-none'>Download on the</div>
                 <div className='text-sm font-bold leading-tight'>App Store</div>
               </div>
-            </button>
-            <button className='btn-glow flex items-center gap-3 px-6 py-3.5 rounded-2xl font-semibold text-sm text-white transition-all'
-              style={{background:'var(--surface2)', border:'1px solid var(--border)'}}>
+            </a>
+            <a
+              href='https://play.google.com/store/apps'
+              target='_blank'
+              rel='noreferrer'
+              className='btn-glow flex items-center gap-3 px-6 py-3.5 rounded-2xl font-semibold text-sm text-white transition-all'
+              style={{background:'var(--surface2)', border:'1px solid var(--border)'}}
+            >
               <Play size={18} className='text-blue-400'/>
               <div className='text-left'>
                 <div className='text-xs text-gray-500 leading-none'>Get it on</div>
                 <div className='text-sm font-bold leading-tight'>Google Play</div>
               </div>
-            </button>
+            </a>
           </div>
 
           {/* Rating */}
